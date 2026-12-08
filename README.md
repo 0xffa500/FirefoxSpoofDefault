@@ -27,4 +27,5 @@ memory. Windows defaults and link handling remain unchanged.
 Firefox and Windows updates can change these implementation details. The mod
 has not been runtime-tested on Windows from this development environment;
 the listed associations and hook boundary are based on the linked upstream
-source.
+source. Version 1.1 fixes the COM vtable slot: `QueryCurrentDefault` is the
+first interface method after `IUnknown` (slot 3).

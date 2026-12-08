@@ -2,7 +2,7 @@
 // @id              firefox-default-browser-spoof
 // @name            Firefox Default Browser Spoof
 // @description     Make Firefox's default-browser checks report true
-// @version         1.0
+// @version         1.1
 // @author          Local mod
 // @include         firefox.exe
 // @architecture    x86
@@ -41,7 +41,8 @@ Sources:
 
 namespace {
 
-constexpr size_t kQueryCurrentDefaultVtableIndex = 6;
+// QueryCurrentDefault follows the three IUnknown entries in this interface.
+constexpr size_t kQueryCurrentDefaultVtableIndex = 3;
 constexpr size_t kProgIdBufferChars = 256;
 
 using QueryCurrentDefault_t = HRESULT(STDMETHODCALLTYPE*)(
@@ -229,9 +230,13 @@ HRESULT STDMETHODCALLTYPE QueryCurrentDefault_Hook(
         return hr;
     }
 
+    Wh_Log(L"QueryCurrentDefault matched Firefox default-browser check");
+
     wchar_t firefoxProgId[kProgIdBufferChars] = {};
     if (!GetFirefoxProgId(association, firefoxProgId,
                           ARRAYSIZE(firefoxProgId))) {
+        Wh_Log(L"Couldn't resolve Firefox's registered ProgID; preserving "
+               L"the original query result");
         return hr;
     }
 
@@ -248,6 +253,7 @@ HRESULT STDMETHODCALLTYPE QueryCurrentDefault_Hook(
     }
 
     *progId = replacement;
+    Wh_Log(L"Returning Firefox's ProgID (original HRESULT 0x%08X)", hr);
     return S_OK;
 }
 
@@ -291,6 +297,9 @@ HRESULT WINAPI CoCreateInstance_Hook(REFCLSID classId,
             g_queryHookInstalled = true;
             if (!Wh_ApplyHookOperations()) {
                 Wh_Log(L"Couldn't apply the QueryCurrentDefault hook");
+            } else {
+                Wh_Log(L"QueryCurrentDefault hook installed at %p",
+                       g_queryCurrentDefaultTarget);
             }
         }
     }
