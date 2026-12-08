@@ -15,10 +15,21 @@
 /*
 # Firefox Default Browser Spoof
 
+**Warning:** This project and its code are entirely AI-generated and have not
+been independently audited. This mod hooks functions inside Firefox and may
+cause instability or unexpected behavior. Use it at your own risk; you are
+solely responsible for deciding whether to use it and for any consequences.
+
 Hooks the Windows association query inside `firefox.exe` so Firefox's own
 default-browser check sees Firefox's registered ProgID for `http` and `.html`.
 It does not change Windows defaults, write registry values, or modify Firefox
 files. Windhawk applies the function hook to the running process.
+
+Download Windhawk from [windhawk.net](https://windhawk.net/) or its
+[GitHub releases](https://github.com/ramensoftware/windhawk/releases/latest).
+See the [Windhawk wiki](https://github.com/ramensoftware/windhawk/wiki) and
+[mod creation guide](https://github.com/ramensoftware/windhawk/wiki/Creating-a-new-mod)
+for documentation.
 
 The Firefox background `defaultagent` task is deliberately excluded so its
 default-browser reporting continues to see the real Windows association.

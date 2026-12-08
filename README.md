@@ -4,12 +4,25 @@ A Windhawk mod that makes Firefox's own Windows default-browser checks report
 that Firefox is the default browser, without changing Windows' actual default
 associations.
 
+## Important warning
+
+This project and its code are entirely AI-generated and have not been
+independently audited. It hooks functions inside Firefox and could cause
+instability, incorrect behavior, or other unexpected effects. Use it at your
+own risk; you are solely responsible for deciding whether to use it and for
+any consequences.
+
 ## Install
 
-1. Open Windhawk and create a mod.
+1. [Download and install Windhawk](https://windhawk.net/) (or get it from
+   [Windhawk's GitHub releases](https://github.com/ramensoftware/windhawk/releases/latest)).
 2. Paste the contents of [firefox-default-browser-spoof.wh.cpp](./firefox-default-browser-spoof.wh.cpp)
    into the mod editor and compile it.
 3. Enable the mod and restart Firefox.
+
+For Windhawk installation, mod creation, and usage details, see the
+[Windhawk documentation](https://github.com/ramensoftware/windhawk/wiki) and
+[Creating a new mod](https://github.com/ramensoftware/windhawk/wiki/Creating-a-new-mod).
 
 ## Scope and behavior
 
